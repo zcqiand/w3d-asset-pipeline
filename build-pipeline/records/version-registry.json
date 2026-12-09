@@ -1,0 +1,112 @@
+{
+  "records": [
+    {
+      "version": "v29-rehearsal-01",
+      "date": "2026-12-09",
+      "assets": {
+        "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-023/code/web3d-engineering-book/lab/ch29/deploy-lab/_work/rehearsal/sample/prop-crate-a-baseline.glb": {
+          "sha256": "2ace27463802a94b94ab43cb2e53391de4aa68d81f82368aa634265015ae00e3",
+          "bytes": 18300
+        },
+        "D:\\qiand-life\\1-projects\\xr-knowledge-suite\\output\\xr-know-023\\code\\web3d-engineering-book\\lab\\ch29\\deploy-lab\\_work\\rehearsal\\sample\\prop-crate-a.glb": {
+          "sha256": "10796f5489173848a87875a00f2af9dba5d0ce3c6040e4114ccb2209e84c26e4",
+          "bytes": 18652
+        }
+      },
+      "gate": {
+        "stage": "verify",
+        "manifest": true
+      }
+    },
+    {
+      "version": "v29-rehearsal-02",
+      "date": "2026-12-09",
+      "assets": {
+        "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-023/code/web3d-engineering-book/lab/ch29/deploy-lab/_work/rehearsal/sample/prop-crate-a-baseline.glb": {
+          "sha256": "2ace27463802a94b94ab43cb2e53391de4aa68d81f82368aa634265015ae00e3",
+          "bytes": 18300
+        },
+        "D:\\qiand-life\\1-projects\\xr-knowledge-suite\\output\\xr-know-023\\code\\web3d-engineering-book\\lab\\ch29\\deploy-lab\\_work\\rehearsal\\sample\\prop-crate-a.glb": {
+          "sha256": "10796f5489173848a87875a00f2af9dba5d0ce3c6040e4114ccb2209e84c26e4",
+          "bytes": 18652
+        }
+      },
+      "gate": {
+        "stage": "verify",
+        "manifest": true
+      }
+    },
+    {
+      "version": "v29-rehearsal-03",
+      "date": "2026-12-09",
+      "assets": {
+        "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-023/code/web3d-engineering-book/lab/ch29/deploy-lab/_work/rehearsal/sample/prop-crate-a-baseline.glb": {
+          "sha256": "2ace27463802a94b94ab43cb2e53391de4aa68d81f82368aa634265015ae00e3",
+          "bytes": 18300
+        },
+        "D:\\qiand-life\\1-projects\\xr-knowledge-suite\\output\\xr-know-023\\code\\web3d-engineering-book\\lab\\ch29\\deploy-lab\\_work\\rehearsal\\sample\\prop-crate-a.glb": {
+          "sha256": "10796f5489173848a87875a00f2af9dba5d0ce3c6040e4114ccb2209e84c26e4",
+          "bytes": 18652
+        }
+      },
+      "gate": {
+        "stage": "verify",
+        "manifest": true
+      }
+    },
+    {
+      "version": "v29-rehearsal-04",
+      "date": "2026-12-09",
+      "assets": {
+        "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-023/code/web3d-engineering-book/lab/ch29/deploy-lab/_work/rehearsal/sample/prop-crate-a-baseline.glb": {
+          "sha256": "2ace27463802a94b94ab43cb2e53391de4aa68d81f82368aa634265015ae00e3",
+          "bytes": 18300
+        },
+        "D:\\qiand-life\\1-projects\\xr-knowledge-suite\\output\\xr-know-023\\code\\web3d-engineering-book\\lab\\ch29\\deploy-lab\\_work\\rehearsal\\sample\\prop-crate-a.glb": {
+          "sha256": "10796f5489173848a87875a00f2af9dba5d0ce3c6040e4114ccb2209e84c26e4",
+          "bytes": 18652
+        }
+      },
+      "gate": {
+        "stage": "verify",
+        "manifest": true
+      }
+    },
+    {
+      "version": "v29-rehearsal-05",
+      "date": "2026-12-09",
+      "assets": {
+        "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-023/code/web3d-engineering-book/lab/ch29/deploy-lab/_work/rehearsal/sample/prop-crate-a-baseline.glb": {
+          "sha256": "2ace27463802a94b94ab43cb2e53391de4aa68d81f82368aa634265015ae00e3",
+          "bytes": 18300
+        },
+        "D:\\qiand-life\\1-projects\\xr-knowledge-suite\\output\\xr-know-023\\code\\web3d-engineering-book\\lab\\ch29\\deploy-lab\\_work\\rehearsal\\sample\\prop-crate-a.glb": {
+          "sha256": "10796f5489173848a87875a00f2af9dba5d0ce3c6040e4114ccb2209e84c26e4",
+          "bytes": 18652
+        }
+      },
+      "gate": {
+        "stage": "verify",
+        "manifest": true
+      }
+    },
+    {
+      "version": "v29-rehearsal-06",
+      "date": "2026-12-09",
+      "assets": {
+        "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-023/code/web3d-engineering-book/lab/ch29/deploy-lab/_work/rehearsal/sample/prop-crate-a-baseline.glb": {
+          "sha256": "2ace27463802a94b94ab43cb2e53391de4aa68d81f82368aa634265015ae00e3",
+          "bytes": 18300
+        },
+        "D:\\qiand-life\\1-projects\\xr-knowledge-suite\\output\\xr-know-023\\code\\web3d-engineering-book\\lab\\ch29\\deploy-lab\\_work\\rehearsal\\sample\\prop-crate-a.glb": {
+          "sha256": "10796f5489173848a87875a00f2af9dba5d0ce3c6040e4114ccb2209e84c26e4",
+          "bytes": 18652
+        }
+      },
+      "gate": {
+        "stage": "verify",
+        "manifest": true
+      }
+    }
+  ]
+}

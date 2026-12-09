@@ -1,0 +1,216 @@
+# build-pipeline 全链演练回执（ch29 甲3 工程臂）
+# 日期：2026-12-09（机器本地时区 +0800，演练窗口 06:52:06–06:53:21）
+# 环境：Python 3.11.7 / node v24.15.0 / Windows 11（本地模拟「线上」面，R8 诚实口径：
+#       全程演练为本地演练环境，非真实产线；读数不代表生产环境结论）
+# 演练样本身份（一枚资产贯穿全链）：
+#   prop-crate-a.glb —— 源 = code/web3d-engineering-book/lab/ch27/quality-gate-demo/
+#   assets/prop-crate-a.glb（ch27 样本库在盘资产，复用零新产）
+#   sha256 = 10796f5489173848a87875a00f2af9dba5d0ce3c6040e4114ccb2209e84c26e4
+#            （18652 bytes）
+#   演练用暂存副本 = lab/ch29/deploy-lab/_work/rehearsal/sample/prop-crate-a.glb
+#   （字节级同一件，sha256 与源一致；版本号全链 = v29-rehearsal-01 / -02）
+# 甲1/甲2 源码零触碰：本臂只运行消费 + 新增 records/ 留档件。
+
+======================================================================
+[0] 演练前置：selftest 复跑（门禁口径凭据）
+======================================================================
+命令：python -X utf8 test/selftest.py
+输出（尾段）：
+[PASS] happy-manifest-file
+[PASS] happy-four-stages-executed
+[PASS] happy-version-registered
+[PASS] happy-dual-track-in-manifest
+
+自测用例 29 项，通过 29，不过 0
+
+SELFTEST_EXIT=0
+
+======================================================================
+[1] 暂存与缺陷注入（06:52:06）
+======================================================================
+样本身份核验：
+$ sha256sum <ch27样本库>/prop-crate-a.glb <deploy-lab>/_work/rehearsal/sample/prop-crate-a.glb
+10796f5489173848a87875a00f2af9dba5d0ce3c6040e4114ccb2209e84c26e4 *…/lab/ch27/quality-gate-demo/assets/prop-crate-a.glb
+10796f5489173848a87875a00f2af9dba5d0ce3c6040e4114ccb2209e84c26e4 *…/lab/ch29/deploy-lab/_work/rehearsal/sample/prop-crate-a.glb
+
+拦截演示件（同一样本注入命名缺陷标记：节点名改「Bad Node」，不合小写
+连字符风格，走命名红线阻断路径；与演练主线同一资产线，非第二样本）：
+defect written: …/_work/rehearsal/defect/prop-crate-a-defect.glb 18648 bytes; nodes: ['Bad Node']
+asset-check 预检：判定：阻断级（不可入库）；退出码 2 ✓
+
+======================================================================
+[2] Run A：全链正路径（四段全过，退出码 0）
+======================================================================
+命令：python -X utf8 build_pipeline.py …/_work/rehearsal/sample/prop-crate-a.glb \
+        --version v29-rehearsal-01 --schemes baseline \
+        --registry records/version-registry.json \
+        --out output/runs/20261210-rehearsal-runA
+输出：
+流水线收束：退出码 0
+  提交收集：入队 1 件
+  质检段：asset-check 退出码 0，quality-gate 判级退出码 0
+  压缩段：产物 1 件
+  校验集成段：产物清单已落盘（双轨校验过）
+RUN_A_EXIT=0（耗时 1.0 秒）
+
+产物清单（output/runs/20261210-rehearsal-runA/）：
+  pipeline-receipt.json / artifact-manifest.json
+  asset-check-report.json / quality-gate-report.json / quality-gate-report.md
+回执关键字段：
+  submit:   queued=1, blocking=false
+  quality:  asset_check_exit=0, quality_gate_exit=0, stage_exit=0, blocking=false
+            （asset-check 汇总：共 1 件，合格 1，警告级 0，阻断级 0）
+            （quality-gate 报告：共 1 件：合格 1，警告级 0，阻断级 0；退出码 0；判定 PASS）
+  compress: 产物 1 件 —— source=…/_work/rehearsal/sample/prop-crate-a.glb
+            scheme=baseline, artifact=…/prop-crate-a-baseline.glb, bytes=18300
+  verify:   version_registered=true
+            dual_track={checked:false, passed:true, findings:["未提供构建产物目录，双轨校验跳过"]}
+            ——诚实注记：Run A 未传 --dist，链内双轨校验按设计跳过；
+            双轨校验正反两路径另行实测见 [5]。
+  exit_code=0
+
+======================================================================
+[3] Run A2：版本回归第二轮（同一样本，版本号递增）
+======================================================================
+命令：python -X utf8 build_pipeline.py …/_work/rehearsal/sample/prop-crate-a.glb \
+        --version v29-rehearsal-02 --schemes baseline \
+        --registry records/version-registry.json \
+        --out output/runs/20261210-rehearsal-runA2
+输出：
+流水线收束：退出码 0
+  提交收集：入队 1 件
+  质检段：asset-check 退出码 0，quality-gate 判级退出码 0
+  压缩段：产物 1 件
+  校验集成段：产物清单已落盘（双轨校验过）
+RUN_A2_EXIT=0
+manifest 关键字段：
+  regression = {changed:0, added:2, removed:0, unchanged:0}
+  version_registered = true
+登记文件核验（records/version-registry.json）：
+  top-level keys: ['records']
+  records: 2
+   version: v29-rehearsal-01 | date: 2026-12-09 | assets keys: 2 | gate: {'stage': 'verify', 'manifest': True}
+   version: v29-rehearsal-02 | date: 2026-12-09 | assets keys: 2 | gate: {'stage': 'verify', 'manifest': True}
+
+【缺陷发现·回报协调方（禁自改，如实记录）】
+A2 回归分拣实测 added=2（预期 changed=0/unchanged=2）：登记文件为追加制
+结构（顶层仅 'records' 数组，version_registry.py docstring 即此口径），
+而 build_pipeline.py stage_verify 取 prev.get("assets", {}) 作上一轮指纹
+——顶层 'assets' 键恒不存在，prev 指纹恒空，回归分拣对上一轮不生效，
+每轮均判全量 added。登记本身正常（两轮均落 records，版本号/日期/指纹/
+gate 凭据齐备）。缺陷在 build-pipeline 编排层读登记的一侧，
+version_registry.py 模块本体（verify_against/register_version）行为正确
+（甲1 selftest regression-unchanged 等断言以模块级直调成立，未覆盖
+编排层经登记文件的回路）。本臂零自改，提请甲1 臂/协调方裁决修复面；
+验收清单对应项按实测判「不过」（见 deploy-lab/records/acceptance.md 第 6 项）。
+
+======================================================================
+[4] Run B：CI 门禁拦截演示（故意缺陷资产，真实跑）
+======================================================================
+命令：python -X utf8 build_pipeline.py …/_work/rehearsal/defect/prop-crate-a-defect.glb \
+        --version v29-defect --schemes baseline \
+        --out output/runs/20261210-rehearsal-runB-intercept
+输出：
+流水线收束：退出码 2
+  提交收集：入队 1 件
+  质检段：asset-check 退出码 2，quality-gate 判级退出码 2
+RUN_B_EXIT=2
+
+拦截回执核验：
+  runB 目录仅 4 件报告（pipeline-receipt / asset-check-report /
+  quality-gate-report.json+md），无 artifact-manifest.json；
+  compress 段与 verify 段以 skipped 标记留痕（门禁阻断，后续段不执行）；
+  缺暂存目录实测零压缩产物（defect/ 下无 -baseline.glb）。
+  退出码语义沿 asset-check 三档（ch11 接口位）：2=任一阻断级，门禁阻断。
+  与甲1 selftest 拦截断言（intercept-exit-2 / intercept-compress-skipped /
+  intercept-no-artifacts）同路径，本轮为命令行真实跑留档。
+
+======================================================================
+[5] 回退开关双轨校验接线实测（fallback_gate.py，零触模板）
+======================================================================
+正样本（ch22 模板源码只读扫描）：
+命令：python -X utf8 fallback_gate.py …/lab/ch22/webgpu-dual/web/src
+输出：核验文件 6 个，过
+FALLBACK_GATE_EXIT=0
+反样本（无词面 bundle）：
+命令：python -X utf8 fallback_gate.py /tmp/bp-defect-bundle.js
+输出：
+词面缺失「回退开关」（开关本词词面（ch1 声明/ch22 落地同形））
+词面缺失「增强轨」（双轨切换词面（ch22 dual-track.ts））
+词面缺失「基线轨」（双轨切换词面（ch22 dual-track.ts））
+词面缺失「requestAdapter」（能力检测词面（ch22 gpu-detect.ts））
+词面缺失「webgpu」（增强轨载体词（ch22 TrackName））
+词面缺失「webgl2」（基线轨载体词（ch22 TrackName））
+模板接入名缺失（attachFallbackSwitch/enableWebGPUFallback，回指 ch22 fallback-switch.ts）
+核验文件 1 个，不过
+FALLBACK_GATE_DEFECT_EXIT=2
+
+======================================================================
+[6] deploy-lab 侧集成消费与监控采集（甲2 入口真实跑，走查记录
+    见 lab/ch29/deploy-lab/records/rehearsal-walkthrough.md，同源同一样本）
+======================================================================
+npm run serve  → HTTP=200（页面含 twin-panel/孪生 挂载面），越界路径 403
+npm run collect（正式阈值配置）→ 12 枚样本 × 3 项指标全在阈值内，零告警，exit 0
+npm run collect --config _work/alert-demo-thresholds.json（复用甲2 演示
+阈值配置）→ 告警 12 笔留档，exit 0
+监控读数四件套制式逐条留档（指标名/数值/单位/环境注记）；数据面为脚本
+生成的模拟访客指标流（R8 诚实声明），固定种子确定性复跑自证：
+seed 20261209 序列与甲2 records/alert-demo.txt 逐值一致。
+
+======================================================================
+演练汇总
+======================================================================
+Run A（全链正路径）exit 0；Run A2（回归第二轮）exit 0（回归分拣缺陷在案见 [3]）；
+Run B（拦截路径）exit 2（两组件双 2、压缩/校验段不执行）；selftest 29/29 exit 0；
+fallback_gate 正/反 exit 0/2；deploy-lab serve/collect/collect-alert 全 exit 0。
+四段验收清单执行记录：lab/ch29/deploy-lab/records/acceptance.md
+（12 过 1 不过——不过项即 [3] 回归分拣缺陷，已回报协调方，禁自改）。
+
+======================================================================
+[7] RERUN 复跑补验（2026-12-10 协调方指令：stage_verify 缺陷已由修复臂
+    闭合，同一样本复跑补验收第 6 项）
+======================================================================
+修复面核验（只读）：build_pipeline.py stage_verify 改按登记追加制数组取
+上一条记录基准（records[-1]["assets"]，首轮如实判首建）；test/selftest.py
+补 4 条登记文件回路用例（loopback-first-build-added /
+loopback-second-round-unchanged / loopback-registry-appended /
+loopback-pipeline-second-round），selftest 复跑：
+自测用例 33 项，通过 33，不过 0
+SELFTEST_EXIT=0（records/selftest-full.txt 已由修复臂重写，本臂只读引用）
+
+复跑过程如实记录（含一笔口径事故，禁美化）：
+第一遍复跑（v29-rehearsal-03/-04）误用相对路径 --out output/runs/…，
+而 run_quality_gate 子进程 cwd 在 quality-gate/ 目录，相对路径被解析到
+组件仓侧 → 报告写偏且读回报 FileNotFoundError → quality-gate 段退出码 1
+（回执 tail 原样留痕：FileNotFoundError: … 'output\\runs\\…quality-gate-report.json'）。
+该两轮回执留档于 output/runs/20261210-rehearsal-rerun03|04/（manifest
+回归分拣 unchanged=2 已判对、登记已追加），登记谱系含此两轮（追加制
+不覆写）；quality-gate 组件仓实测无杂散产物落盘。口径结论：--out 必须
+绝对路径（组件子进程各带自身 cwd），首轮全链 Run A/A2/B 即绝对路径口径。
+
+第二遍复跑（绝对路径，v29-rehearsal-05/-06，同一样本 prop-crate-a.glb）：
+命令：python -X utf8 build_pipeline.py …/_work/rehearsal/sample/prop-crate-a.glb \
+        --version v29-rehearsal-05（随后 -06）--schemes baseline \
+        --registry records/version-registry.json \
+        --out <build-pipeline>/output/runs/20261210-rehearsal-rerun05|06
+输出（两轮同形）：
+流水线收束：退出码 0
+  提交收集：入队 1 件
+  质检段：asset-check 退出码 0，quality-gate 判级退出码 0
+  压缩段：产物 1 件
+  校验集成段：产物清单已落盘（双轨校验过）
+RERUN05_EXIT=0 / RERUN06_EXIT=0
+
+回执关键字段（两轮一致）：
+  rerun05: exit_code=0 | ac=0 qg=0 | regression unchanged=2/added=0/
+           changed=0/removed=0 | version_registered=true | 报告五件齐
+  rerun06: exit_code=0 | ac=0 qg=0 | regression unchanged=2/added=0/
+           changed=0/removed=0 | version_registered=true | 报告五件齐
+登记文件终态：records 6 条，谱系 v29-rehearsal-01…-06（追加制零覆写）。
+
+【第 6 项闭环判定】同一样本连续第二轮运行判 unchanged（两轮均 unchanged=2）
+——版本回归核对回路经登记文件在编排层实跑成立，验收第 6 项改判
+**过**（首判不过的缺陷已由修复臂闭合，复跑读数为凭）。四段验收终态
+13/13 零不过（见 acceptance.md 更新版）。
+甲1/甲2 其余产物零触碰：本段只新增本回执与 acceptance/walkthrough 更新，
+组件与工程源码零改写（stage_verify 修复为修复臂所施，本臂只读核验）。

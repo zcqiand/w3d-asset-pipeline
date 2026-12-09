@@ -1,0 +1,34 @@
+{
+  "schema": "quality-gate/checks@1.0",
+  "threshold_source": "source: ch11 红线体系——本文件不落任何数值，全部阈值经 rules.py 从 asset_check.THRESHOLDS 按引用键取值",
+  "engine": {
+    "rule_engine": { "enabled": true },
+    "ai_engine": { "enabled": false, "entry": "run_ai_checks" }
+  },
+  "report": {
+    "schema": "quality-gate/report@1.0",
+    "formats": ["json", "markdown"]
+  },
+  "checks": [
+    {
+      "id": "triangles",
+      "category": "面数",
+      "params": { "warn_ref": "triangles_warn", "block_ref": "triangles_block" }
+    },
+    {
+      "id": "naming",
+      "category": "命名",
+      "params": {}
+    },
+    {
+      "id": "textures",
+      "category": "贴图尺寸",
+      "params": { "side_block_ref": "texture_side_block" }
+    },
+    {
+      "id": "materials",
+      "category": "材质完整性",
+      "params": {}
+    }
+  ]
+}

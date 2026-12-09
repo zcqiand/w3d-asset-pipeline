@@ -1,0 +1,20 @@
+[PASS] pass-case:triangles
+[PASS] fail-case:triangles
+[PASS] pass-case:naming
+[PASS] fail-case:naming
+[PASS] pass-case:textures
+[PASS] fail-case:textures
+[PASS] pass-case:materials
+[PASS] fail-case:materials
+[PASS] warn-case:textures
+[PASS] file-verdict:good
+[PASS] file-verdict:bad
+[PASS] file-verdict:warn
+[PASS] exit-code
+[PASS] report-json
+[PASS] report-md
+[PASS] ai-hook-disabled
+[PASS] ai-hook-enabled-raises
+
+自测用例 17 项，通过 17，不过 0
+exit_code=0

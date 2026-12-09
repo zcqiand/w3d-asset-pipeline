@@ -1,0 +1,22 @@
+{
+  "name": "compress-pipeline",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "glTF 压缩流水线：Draco / KTX2 / meshopt 三方案单项压缩与组合压缩，可重复执行",
+  "scripts": {
+    "baseline": "node make-baseline.mjs",
+    "compress": "node compress.mjs",
+    "stats": "node stats.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "draco3dgltf": "1.5.9",
+    "meshoptimizer": "1.3.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1"
+  }
+}

@@ -1,0 +1,35 @@
+[PASS] submit-queued
+[PASS] submit-fields
+[PASS] submit-dir-scan
+[PASS] submit-missing-blocking
+[PASS] quality-good-asset-check
+[PASS] quality-good-quality-gate
+[PASS] quality-good-stage
+[PASS] quality-bad-asset-check-2
+[PASS] quality-bad-quality-gate-2
+[PASS] quality-bad-blocking
+[PASS] intercept-exit-2
+[PASS] intercept-receipt-file
+[PASS] intercept-compress-skipped
+[PASS] intercept-no-artifacts
+[PASS] compress-no-failure
+[PASS] compress-artifact-produced
+[PASS] compress-stage-exit
+[PASS] regression-unchanged
+[PASS] regression-changed-added
+[PASS] registry-version-recorded
+[PASS] dualtrack-pass
+[PASS] dualtrack-defect-blocked
+[PASS] ch22-template-exists
+[PASS] dualtrack-ch22-template-pass
+[PASS] happy-exit-0
+[PASS] happy-manifest-file
+[PASS] happy-four-stages-executed
+[PASS] happy-version-registered
+[PASS] happy-dual-track-in-manifest
+[PASS] loopback-first-build-added
+[PASS] loopback-second-round-unchanged
+[PASS] loopback-registry-appended
+[PASS] loopback-pipeline-second-round
+
+自测用例 33 项，通过 33，不过 0

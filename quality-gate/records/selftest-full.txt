@@ -1,0 +1,37 @@
+[PASS] pass-case:triangles
+[PASS] fail-case:triangles
+[PASS] pass-case:naming
+[PASS] fail-case:naming
+[PASS] pass-case:textures
+[PASS] fail-case:textures
+[PASS] pass-case:materials
+[PASS] fail-case:materials
+[PASS] warn-case:textures
+[PASS] file-verdict:good
+[PASS] file-verdict:bad
+[PASS] file-verdict:warn
+[PASS] exit-code
+[PASS] report-json
+[PASS] report-md
+[PASS] ai-hook-disabled
+[PASS] ai-clean-quad
+[PASS] ai-degenerate-finding
+[PASS] ai-degenerate-confidence
+[PASS] ai-nonmanifold-finding
+[PASS] ai-tex-dangling-finding
+[PASS] ai-tex-dangling-clean
+[PASS] ai-facecount-band
+[PASS] ai-facecount-clean
+[PASS] ai-verdict-suspect-only
+[PASS] ai-item-names-closed-set
+[PASS] ai-suggest-refinement-mapped
+[PASS] integration-ai-degenerate-item
+[PASS] integration-file-verdict-unaffected
+[PASS] integration-ai-dangling-item
+[PASS] integration-rule-warn-coexists
+[PASS] integration-report-schema-unchanged
+[PASS] integration-report-md-ai-section
+[PASS] integration-default-disabled
+
+自测用例 34 项，通过 34，不过 0
+exit=0
