@@ -59,3 +59,21 @@ JSON 回执。组件结构、检查项配置与扩展方式见 `quality-gate/REA
 四段编排（提交收集→质检→压缩→校验集成），组件零改写接线：质检段调 `asset-check`
 与 `quality-gate`，压缩段调 `compress-pipeline`，各走一条命令、各回一个退出码。
 自测与演练记录见 `build-pipeline/records/`，组件说明见 `build-pipeline/README.md`。
+
+## 配套书籍及章节映射
+
+> 同一案例仓后续接入其他书籍时，在此节下新增书籍小节。
+
+### 书一《Web 3D 资产工程：Three.js × Blender 全链管线》（卷二—卷五）
+
+- 书稿定位：xr-know-023，第 8、9、11、27、29 章正文代码块挂本仓 `source=` 锚点
+- 配套版本：`v0.1.0-20261210`（registry 冻结 tag，代码以此为准）
+
+| 章 | 章题 | 对应源文件 |
+| :--- | :--- | :--- |
+| 8 | 坐标系与单位对齐 | `check_alignment.py` |
+| 9 | glTF 规范与压缩 | `compress-pipeline/make-baseline.mjs` + `compress-pipeline/compress.mjs` + `compress-pipeline/stats.mjs` |
+| 11 | 资产体检与质检红线 | `asset-check/asset_check.py` |
+| 27 | 案例三 AI 资产质检流水线 | `quality-gate/qg/rules.py` + `quality-gate/qg/ai_assist.py` + `quality-gate/qg/pipeline.py` + `quality-gate/qg/report.py` + `quality-gate/selftest.py` |
+| 29 | 自动化构建与上线交付 | `build-pipeline/build_pipeline.py` + `build-pipeline/version_registry.py` + `build-pipeline/fallback_gate.py` + `build-pipeline/test/selftest.py` |
+
