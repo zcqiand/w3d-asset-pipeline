@@ -35,7 +35,9 @@
   "trace_cmd": [],
   "trace_env": {},
   "source_dirs": [
-    "."
+    "asset-check",
+    "build-pipeline",
+    "quality-gate"
   ],
   "test_dirs": []
 }
