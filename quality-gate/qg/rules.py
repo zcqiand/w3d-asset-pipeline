@@ -1,10 +1,10 @@
-# -*- coding: utf-8 -*-
 """规则引擎：加载检查项配置，逐项执行核验，产出 PASS/WARN/FAIL 判定。
 
 判定制式沿用 asset_check 的 VERDICT_RANK / worst；阈值不落本文件，
 按配置里的 *_ref 引用键从 asset_check.THRESHOLDS 取值
 （source: ch11 红线体系）。
 """
+
 import json
 import sys
 from pathlib import Path
@@ -70,19 +70,19 @@ def resolve_thresholds(params):
     return limit
 
 
-def _check_triangles(doc, glb_dir, stem, limit):
+def _check_triangles(doc, glb_dir, stem, limit):  # noqa: ARG001 — 统一调度签名（CHECK_HANDLERS 同形），未用形参按接口保留
     return asset_check.check_triangles(doc, limit)
 
 
-def _check_naming(doc, glb_dir, stem, limit):
+def _check_naming(doc, glb_dir, stem, limit):  # noqa: ARG001 — 统一调度签名（CHECK_HANDLERS 同形），未用形参按接口保留
     return asset_check.check_naming(doc, stem)
 
 
-def _check_textures(doc, glb_dir, stem, limit):
+def _check_textures(doc, glb_dir, stem, limit):  # noqa: ARG001 — 统一调度签名（CHECK_HANDLERS 同形），stem 未用按接口保留
     return asset_check.check_textures(doc, _CTX["bin_chunk"], glb_dir, limit)
 
 
-def _check_materials(doc, glb_dir, stem, limit):
+def _check_materials(doc, glb_dir, stem, limit):  # noqa: ARG001 — 统一调度签名（CHECK_HANDLERS 同形），未用形参按接口保留
     return asset_check.check_materials(doc)
 
 
@@ -114,13 +114,15 @@ def run_rule_checks(doc, bin_chunk, stem, glb_dir, cfg):
             raise KeyError(f"检查项无执行函数：{check_id}")
         limit = resolve_thresholds(check.get("params", {}))
         verdict, detail = handler(doc, glb_dir, stem, limit)
-        items.append({
-            "id": check_id,
-            "item": check["category"],
-            "verdict": verdict,
-            "detail": detail,
-            "suggest": suggest_for(check_id, verdict),
-        })
+        items.append(
+            {
+                "id": check_id,
+                "item": check["category"],
+                "verdict": verdict,
+                "detail": detail,
+                "suggest": suggest_for(check_id, verdict),
+            }
+        )
         verdicts.append(verdict)
     file_verdict = asset_check.worst([(v, None) for v in verdicts])
     return file_verdict, items

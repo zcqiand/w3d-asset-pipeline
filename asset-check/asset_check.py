@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """asset-check：自动检查脚本，对 glb 资产逐项核验质检红线并输出检查报告。
 
 红线四维（与第 11 章红线 checklist 同表同源，判定口径以该章为准）：
@@ -25,6 +24,7 @@
 面数取存取器声明计数，不展开几何二进制。第 8 章对齐检查脚本保持独立文件与
 原参数面不变，两者可在团队流水线里串联使用。
 """
+
 import argparse
 import base64
 import json
@@ -37,9 +37,9 @@ from pathlib import Path
 # 缺省取值的判定内容、分级与依据见随书 checklist.md，可按团队口径修改。
 # ---------------------------------------------------------------------------
 THRESHOLDS = {
-    "triangles_warn": 30000,    # 三角面数警告线：超过即触发警告级（可入库须整改）
-    "triangles_block": 50000,   # 三角面数阻断线：超过即触发阻断级（不可入库）
-    "texture_side_block": 2048, # 贴图单边阻断上限：任一边超过即触发阻断级
+    "triangles_warn": 30000,  # 三角面数警告线：超过即触发警告级（可入库须整改）
+    "triangles_block": 50000,  # 三角面数阻断线：超过即触发阻断级（不可入库）
+    "texture_side_block": 2048,  # 贴图单边阻断上限：任一边超过即触发阻断级
 }
 
 # 命名风格：小写字母或数字开头，后续只允许小写字母、数字、连字符
@@ -60,15 +60,15 @@ def parse_glb(path):
     if data[16:20] != b"JSON":
         raise ValueError("首块不是 JSON 段")
     json_len = int.from_bytes(data[12:16], "little")
-    doc = json.loads(data[20:20 + json_len].decode("utf-8"))
+    doc = json.loads(data[20 : 20 + json_len].decode("utf-8"))
     bin_chunk = b""
     off = 20 + json_len
     while off + 8 <= len(data):
-        chunk_len = int.from_bytes(data[off:off + 4], "little")
-        chunk_type = data[off + 4:off + 8]
+        chunk_len = int.from_bytes(data[off : off + 4], "little")
+        chunk_type = data[off + 4 : off + 8]
         # 块类型恒 4 字节，"BIN" 末位是填充位（空格或零随导出器而异），按前三字节判
         if chunk_type[:3] == b"BIN":
-            bin_chunk = data[off + 8:off + 8 + chunk_len]
+            bin_chunk = data[off + 8 : off + 8 + chunk_len]
         off += 8 + chunk_len
     return doc, bin_chunk
 
@@ -78,7 +78,7 @@ def image_bytes(doc, image, bin_chunk, glb_dir):
     if "bufferView" in image:
         view = doc["bufferViews"][image["bufferView"]]
         start = view.get("byteOffset", 0)
-        return bin_chunk[start:start + view["byteLength"]]
+        return bin_chunk[start : start + view["byteLength"]]
     uri = image.get("uri", "")
     if uri.startswith("data:"):
         return base64.b64decode(uri.split(",", 1)[1])
@@ -111,10 +111,10 @@ def jpeg_dimensions(buf):
             i += 2
             continue
         if 0xC0 <= marker <= 0xCF:
-            height = int.from_bytes(buf[i + 5:i + 7], "big")
-            width = int.from_bytes(buf[i + 7:i + 9], "big")
+            height = int.from_bytes(buf[i + 5 : i + 7], "big")
+            width = int.from_bytes(buf[i + 7 : i + 9], "big")
             return (width, height)
-        seg_len = int.from_bytes(buf[i + 2:i + 4], "big")
+        seg_len = int.from_bytes(buf[i + 2 : i + 4], "big")
         i += 2 + seg_len
     return None
 
@@ -143,10 +143,16 @@ def check_triangles(doc, limit):
     if total > limit["triangles_block"]:
         return ("FAIL", f"三角面数实测 {total}，超过阻断线 {limit['triangles_block']}")
     if total > limit["triangles_warn"]:
-        return ("WARN", f"三角面数实测 {total}，落在警告区间"
-                        f"（{limit['triangles_warn']}，{limit['triangles_block']}]，可入库须整改")
-    return ("PASS", f"三角面数实测 {total}（警告线 {limit['triangles_warn']}，"
-                    f"阻断线 {limit['triangles_block']}）")
+        return (
+            "WARN",
+            f"三角面数实测 {total}，落在警告区间"
+            f"（{limit['triangles_warn']}，{limit['triangles_block']}]，可入库须整改",
+        )
+    return (
+        "PASS",
+        f"三角面数实测 {total}（警告线 {limit['triangles_warn']}，"
+        f"阻断线 {limit['triangles_block']}）",
+    )
 
 
 def check_naming(doc, stem):
@@ -155,8 +161,7 @@ def check_naming(doc, stem):
     names += [("节点名", n.get("name", "")) for n in doc.get("nodes", [])]
     names += [("网格名", m.get("name", "")) for m in doc.get("meshes", [])]
     names += [("材质名", m.get("name", "")) for m in doc.get("materials", [])]
-    bad = [(kind, name or "(未命名)") for kind, name in names
-           if not NAME_PATTERN.match(name or "")]
+    bad = [(kind, name or "(未命名)") for kind, name in names if not NAME_PATTERN.match(name or "")]
     if bad:
         listed = "、".join(f"{kind}「{name}」" for kind, name in bad)
         return ("FAIL", f"{len(bad)} 个名称不合小写连字符风格：{listed}")
@@ -178,8 +183,7 @@ def check_textures(doc, bin_chunk, glb_dir, limit):
             continue
         width, height = size
         if max(width, height) > limit["texture_side_block"]:
-            fails.append(f"{label} {width}×{height} 单边超过上限 "
-                         f"{limit['texture_side_block']}")
+            fails.append(f"{label} {width}×{height} 单边超过上限 {limit['texture_side_block']}")
         elif not (is_power_of_two(width) and is_power_of_two(height)):
             warns.append(f"{label} {width}×{height} 边长不是 2 的幂")
         else:
@@ -210,8 +214,7 @@ def check_materials(doc):
             if "baseColorTexture" not in pbr and "baseColorFactor" not in pbr:
                 bad.append(f"{mesh.get('name', '?')} 第 {p_idx} 个图元基础色通道为空")
     if bad:
-        return ("FAIL", f"{len(bad)}/{total} 个网格图元材质完整性不达标："
-                        + "；".join(bad))
+        return ("FAIL", f"{len(bad)}/{total} 个网格图元材质完整性不达标：" + "；".join(bad))
     return ("PASS", f"{total} 个网格图元全部挂接有效材质且基础色通道有值")
 
 
@@ -225,19 +228,33 @@ def check_file(path, limit):
     try:
         doc, bin_chunk = parse_glb(path)
     except (ValueError, KeyError, IndexError, json.JSONDecodeError) as exc:
-        return "FAIL", [{"item": "容器解析", "verdict": "FAIL",
-                         "detail": f"无法解析 GLB 容器：{exc}"}]
-    items = [
-        {"item": "面数", "verdict": v, "detail": d}
-        for v, d in [check_triangles(doc, limit)]
-    ]
-    items.append(dict(zip(("item", "verdict", "detail"),
-                          ("命名", *check_naming(doc, Path(path).stem)))))
-    items.append(dict(zip(("item", "verdict", "detail"),
-                          ("贴图尺寸", *check_textures(doc, bin_chunk,
-                                                       Path(path).parent, limit)))))
-    items.append(dict(zip(("item", "verdict", "detail"),
-                          ("材质完整性", *check_materials(doc)))))
+        return "FAIL", [
+            {"item": "容器解析", "verdict": "FAIL", "detail": f"无法解析 GLB 容器：{exc}"}
+        ]
+    items = [{"item": "面数", "verdict": v, "detail": d} for v, d in [check_triangles(doc, limit)]]
+    items.append(
+        dict(
+            zip(
+                ("item", "verdict", "detail"),
+                ("命名", *check_naming(doc, Path(path).stem)),
+                strict=False,
+            )
+        )
+    )
+    items.append(
+        dict(
+            zip(
+                ("item", "verdict", "detail"),
+                ("贴图尺寸", *check_textures(doc, bin_chunk, Path(path).parent, limit)),
+                strict=False,
+            )
+        )
+    )
+    items.append(
+        dict(
+            zip(("item", "verdict", "detail"), ("材质完整性", *check_materials(doc)), strict=False)
+        )
+    )
     file_verdict = worst([(it["verdict"], it) for it in items])
     return file_verdict, items
 
@@ -260,25 +277,37 @@ def main():
     parser = argparse.ArgumentParser(
         prog="asset-check",
         description="自动检查脚本：逐项核验质检红线（面数/命名/贴图尺寸/材质完整性），"
-                    "输出检查报告。CI 接入形态：看退出码即可判级。",
-        epilog="退出码约定：0=全部通过；1=仅警告级；2=任一阻断级。")
-    parser.add_argument("paths", nargs="+",
-                        help="待核验的 .glb 文件或目录（目录则扫描全部 glb）")
-    parser.add_argument("--report", metavar="JSON路径", default=None,
-                        help="将结构化检查报告写入该文件")
-    parser.add_argument("--tri-warn", type=int,
-                        default=THRESHOLDS["triangles_warn"],
-                        help="三角面数警告线（缺省取阈值配置段取值）")
-    parser.add_argument("--tri-block", type=int,
-                        default=THRESHOLDS["triangles_block"],
-                        help="三角面数阻断线（缺省取阈值配置段取值）")
-    parser.add_argument("--tex-side", type=int,
-                        default=THRESHOLDS["texture_side_block"],
-                        help="贴图单边阻断上限（缺省取阈值配置段取值）")
+        "输出检查报告。CI 接入形态：看退出码即可判级。",
+        epilog="退出码约定：0=全部通过；1=仅警告级；2=任一阻断级。",
+    )
+    parser.add_argument("paths", nargs="+", help="待核验的 .glb 文件或目录（目录则扫描全部 glb）")
+    parser.add_argument(
+        "--report", metavar="JSON路径", default=None, help="将结构化检查报告写入该文件"
+    )
+    parser.add_argument(
+        "--tri-warn",
+        type=int,
+        default=THRESHOLDS["triangles_warn"],
+        help="三角面数警告线（缺省取阈值配置段取值）",
+    )
+    parser.add_argument(
+        "--tri-block",
+        type=int,
+        default=THRESHOLDS["triangles_block"],
+        help="三角面数阻断线（缺省取阈值配置段取值）",
+    )
+    parser.add_argument(
+        "--tex-side",
+        type=int,
+        default=THRESHOLDS["texture_side_block"],
+        help="贴图单边阻断上限（缺省取阈值配置段取值）",
+    )
     args = parser.parse_args()
-    limit = {"triangles_warn": args.tri_warn,
-             "triangles_block": args.tri_block,
-             "texture_side_block": args.tex_side}
+    limit = {
+        "triangles_warn": args.tri_warn,
+        "triangles_block": args.tri_block,
+        "texture_side_block": args.tex_side,
+    }
 
     files = []
     for raw in args.paths:
@@ -301,12 +330,14 @@ def main():
     for path in files:
         file_verdict, items = check_file(path, limit)
         counts[file_verdict] += 1
-        report["files"].append({
-            "file": str(path).replace("\\", "/"),
-            "verdict": file_verdict,
-            "verdict_label": VERDICT_LABEL[file_verdict],
-            "items": items,
-        })
+        report["files"].append(
+            {
+                "file": str(path).replace("\\", "/"),
+                "verdict": file_verdict,
+                "verdict_label": VERDICT_LABEL[file_verdict],
+                "items": items,
+            }
+        )
         print_file_report(path.name, file_verdict, items)
 
     if counts["FAIL"]:
@@ -316,17 +347,21 @@ def main():
     else:
         exit_code = 0
     report["summary"] = {
-        "total": len(files), "pass": counts["PASS"],
-        "warn": counts["WARN"], "fail": counts["FAIL"],
+        "total": len(files),
+        "pass": counts["PASS"],
+        "warn": counts["WARN"],
+        "fail": counts["FAIL"],
         "exit_code": exit_code,
     }
-    print(f"\n汇总：共 {len(files)} 件，合格 {counts['PASS']}，"
-          f"警告级 {counts['WARN']}，阻断级 {counts['FAIL']}；退出码 {exit_code}")
+    print(
+        f"\n汇总：共 {len(files)} 件，合格 {counts['PASS']}，"
+        f"警告级 {counts['WARN']}，阻断级 {counts['FAIL']}；退出码 {exit_code}"
+    )
 
     if args.report:
         Path(args.report).write_text(
-            json.dumps(report, ensure_ascii=False, indent=2),
-            encoding="utf-8")
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
         print(f"检查报告已写入 {args.report}")
     sys.exit(exit_code)
 

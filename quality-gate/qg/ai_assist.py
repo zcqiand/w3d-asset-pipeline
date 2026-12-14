@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """AI 辅助检测引擎：与规则引擎并行的第二检测引擎（启发式几何分析）。
 
 诚实声明：本引擎为启发式几何分析实现的辅助检测，不使用神经网络模型；
@@ -28,6 +27,7 @@
 
 阈值零复制：面数预警带取值经 import asset_check 从 THRESHOLDS 读取。
 """
+
 import base64
 import struct
 import sys
@@ -50,10 +50,17 @@ ITEM_TEX_MISSING = "贴图缺失"
 # web3d-engineering-book/lab/ch16/ai-refinery/README.md 的流水线节名
 # （诊断 → 几何清理 → 体素重拓扑 → 法线/AO 烘焙）与 blender/ 脚本名。
 AI_REFINEMENT_MAPPING = {
-    ITEM_DEGENERATE: "走 ch16 精修线「几何清理」工序（blender/clean_high.py：剔尖刺、丢碎屑、统一绕向）后复检",
-    ITEM_NONMANIFOLD: "走 ch16 精修线「体素重拓扑」工序（blender/voxel_topo.py：体素重网格根治）后复检",
-    ITEM_OVERCOUNT: "走 ch16 精修线「体素重拓扑」工序（blender/voxel_topo.py：重网格降面）后复检",
-    ITEM_TEX_MISSING: "先走 ch16 精修线「诊断」工序（blender/diagnose.py）定位引用来源：色贴图重导出补齐，法线/AO 通道可走「法线/AO 烘焙」工序（blender/bake.py）补齐",
+    ITEM_DEGENERATE: (
+        "走 ch16 精修线「几何清理」工序（blender/clean_high.py：剔尖刺、丢碎屑、统一绕向）后复检"
+    ),
+    ITEM_NONMANIFOLD: (
+        "走 ch16 精修线「体素重拓扑」工序（blender/voxel_topo.py：体素重网格根治）后复检"
+    ),
+    ITEM_OVERCOUNT: ("走 ch16 精修线「体素重拓扑」工序（blender/voxel_topo.py：重网格降面）后复检"),
+    ITEM_TEX_MISSING: (
+        "先走 ch16 精修线「诊断」工序（blender/diagnose.py）定位引用来源：色贴图重导出补齐，"
+        "法线/AO 通道可走「法线/AO 烘焙」工序（blender/bake.py）补齐"
+    ),
 }
 
 _COMPONENT_NUM = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
@@ -87,14 +94,12 @@ def _prim_faces(doc, bin_chunk):
     """
     for mesh in doc.get("meshes", []):
         for prim in mesh.get("primitives", []):
-            pos = _read_accessor(doc, bin_chunk,
-                                 prim.get("attributes", {}).get("POSITION"))
+            pos = _read_accessor(doc, bin_chunk, prim.get("attributes", {}).get("POSITION"))
             if "indices" in prim:
                 idx = [t[0] for t in _read_accessor(doc, bin_chunk, prim["indices"])]
-                faces = [tuple(idx[i:i + 3]) for i in range(0, len(idx) - 2, 3)]
+                faces = [tuple(idx[i : i + 3]) for i in range(0, len(idx) - 2, 3)]
             else:
-                faces = [tuple(range(i, i + 3))
-                         for i in range(0, len(pos) - 2, 3)]
+                faces = [tuple(range(i, i + 3)) for i in range(0, len(pos) - 2, 3)]
             yield faces, pos
 
 
@@ -129,20 +134,28 @@ def detect_degenerate(doc, bin_chunk):
                 degenerate += 1
             elif pos and max(face) < len(pos):
                 (ax, ay, az), (bx, by, bz), (cx, cy, cz) = (
-                    pos[face[0]], pos[face[1]], pos[face[2]])
+                    pos[face[0]],
+                    pos[face[1]],
+                    pos[face[2]],
+                )
                 ux, uy, uz = bx - ax, by - ay, bz - az
                 vx, vy, vz = cx - ax, cy - ay, cz - az
-                if (uy * vz - uz * vy == 0.0 and uz * vx - ux * vz == 0.0
-                        and ux * vy - uy * vx == 0.0):
+                if (
+                    uy * vz - uz * vy == 0.0
+                    and uz * vx - ux * vz == 0.0
+                    and ux * vy - uy * vx == 0.0
+                ):
                     degenerate += 1
     if not total or not degenerate:
         return None
     ratio = degenerate / total
     confidence = round(min(1.0, 0.6 + 0.4 * min(1.0, ratio / 0.05)), 2)
     return _finding(
-        ITEM_DEGENERATE, "ai-degenerate",
-        f"实测 {degenerate}/{total} 面退化（零面积或面内重复顶点索引，"
-        f"confidence {confidence}）", confidence)
+        ITEM_DEGENERATE,
+        "ai-degenerate",
+        f"实测 {degenerate}/{total} 面退化（零面积或面内重复顶点索引，confidence {confidence}）",
+        confidence,
+    )
 
 
 def detect_nonmanifold(doc, bin_chunk):
@@ -165,9 +178,12 @@ def detect_nonmanifold(doc, bin_chunk):
     ratio = len(over) / len(edge_use)
     confidence = round(min(1.0, 0.6 + 0.4 * min(1.0, ratio / 0.02)), 2)
     return _finding(
-        ITEM_NONMANIFOLD, "ai-nonmanifold",
+        ITEM_NONMANIFOLD,
+        "ai-nonmanifold",
         f"实测 {len(over)} 条边被 3 个以上面共用（共 {len(edge_use)} 条不同边，"
-        f"confidence {confidence}）", confidence)
+        f"confidence {confidence}）",
+        confidence,
+    )
 
 
 def _declared_facecount(doc):
@@ -200,9 +216,12 @@ def detect_overcount(doc):
         return None
     confidence = round(0.3 + 0.7 * (total - warn) / (block - warn), 2)
     return _finding(
-        ITEM_OVERCOUNT, "ai-facecount",
+        ITEM_OVERCOUNT,
+        "ai-facecount",
         f"三角面数实测 {total}，落警告线 {warn} 与阻断线 {block} 之间的"
-        f"预警带（confidence {confidence}），建议复核", confidence)
+        f"预警带（confidence {confidence}），建议复核",
+        confidence,
+    )
 
 
 def _view_bytes(doc, bin_chunk, view_idx):
@@ -210,7 +229,7 @@ def _view_bytes(doc, bin_chunk, view_idx):
     try:
         view = doc["bufferViews"][view_idx]
         start = view.get("byteOffset", 0)
-        return bin_chunk[start:start + view["byteLength"]]
+        return bin_chunk[start : start + view["byteLength"]]
     except (KeyError, IndexError, TypeError):
         return b""
 
@@ -249,8 +268,11 @@ def detect_tex_dangling(doc, bin_chunk, glb_dir):
         return None
     confidence = 1.0
     return _finding(
-        ITEM_TEX_MISSING, "ai-texture-dangling",
-        "；".join(dangling) + f"（confidence {confidence:.2f}）", confidence)
+        ITEM_TEX_MISSING,
+        "ai-texture-dangling",
+        "；".join(dangling) + f"（confidence {confidence:.2f}）",
+        confidence,
+    )
 
 
 def run(doc, bin_chunk, glb_dir=None):

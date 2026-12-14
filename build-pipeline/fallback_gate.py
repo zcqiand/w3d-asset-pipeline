@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """回退开关双轨校验接线（IOU-4 第三处：回退开关进流水线）。
 
 词面同形凭据回指 ch22 模板 `lab/ch22/webgpu-dual/web/src/`
@@ -14,6 +13,7 @@
 enableWebGPUFallback。核验对象为构建产物（dist 目录或单文件）中的
 .js/.ts 文本：上述词面齐备即判过，任一缺失即判不过（阻断级）。
 """
+
 import sys
 from pathlib import Path
 
@@ -35,9 +35,10 @@ def _scan_sources(target):
     target = Path(target)
     if target.is_dir():
         files = sorted(
-            p for p in target.rglob("*")
-            if p.suffix in (".js", ".ts") and p.is_file()
-            and "node_modules" not in p.parts)
+            p
+            for p in target.rglob("*")
+            if p.suffix in (".js", ".ts") and p.is_file() and "node_modules" not in p.parts
+        )
     else:
         files = [target]
     return files
@@ -50,17 +51,19 @@ def verify_dual_track(target):
     """
     files = _scan_sources(target)
     if not files:
-        return {"checked": True, "passed": False, "scanned": [],
-                "findings": ["未找到可核验的 .js/.ts 文本，双轨校验不过"]}
-    text = "\n".join(f.read_text(encoding="utf-8", errors="replace")
-                     for f in files)
+        return {
+            "checked": True,
+            "passed": False,
+            "scanned": [],
+            "findings": ["未找到可核验的 .js/.ts 文本，双轨校验不过"],
+        }
+    text = "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in files)
     findings = []
     for marker, note in DUAL_TRACK_MARKERS:
         if marker not in text:
             findings.append(f"词面缺失「{marker}」（{note}）")
     if not any(name in text for name in ENTRY_NAMES):
-        findings.append("模板接入名缺失"
-                        f"（{'/'.join(ENTRY_NAMES)}，回指 ch22 fallback-switch.ts）")
+        findings.append(f"模板接入名缺失（{'/'.join(ENTRY_NAMES)}，回指 ch22 fallback-switch.ts）")
     return {
         "checked": True,
         "passed": not findings,
@@ -76,6 +79,5 @@ if __name__ == "__main__":
     result = verify_dual_track(sys.argv[1])
     for line in result["findings"]:
         print(line or "双轨校验：词面齐备，过")
-    print(f"核验文件 {len(result['scanned'])} 个，"
-          f"{'过' if result['passed'] else '不过'}")
+    print(f"核验文件 {len(result['scanned'])} 个，{'过' if result['passed'] else '不过'}")
     sys.exit(0 if result["passed"] else 2)

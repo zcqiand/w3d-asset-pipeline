@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """quality-gate：资产质检流水线（asset-check 的配置化封装层）。
 
 判定口径与阈值全部沿用 ../asset-check/asset_check.py（source: ch11 红线体系），

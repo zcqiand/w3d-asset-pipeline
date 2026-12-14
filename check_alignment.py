@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """对齐检查脚本：读一份 .glb，对轴向、单位、Pivot 三项逐一核对并给出结论。
 
 用法：
@@ -18,20 +17,22 @@
 min/max 声明推包围盒（glTF 导出器对 POSITION 必写 min/max），不读二进制段。
 第 11 章的检查脚本体系将收编本脚本，接口面（参数与退出码）保持稳定。
 """
+
 import argparse
 import json
 import math
 import struct
 import sys
+from pathlib import Path
 
-PIVOT_TOLERANCE = 0.02      # 原点与底面中心的允许偏移（米）
-SCALE_TOLERANCE = 0.02      # 总高与基准值的允许相对偏差
+PIVOT_TOLERANCE = 0.02  # 原点与底面中心的允许偏移（米）
+SCALE_TOLERANCE = 0.02  # 总高与基准值的允许相对偏差
 AXIS_NAMES = ("x", "y", "z")
 
 
 def read_gltf_json(path):
     """读 GLB 容器的 JSON 段：12 字节头 + 长度/类型声明的第 0 块即 JSON。"""
-    with open(path, "rb") as f:
+    with Path(path).open("rb") as f:
         data = f.read()
     if data[:4] != b"glTF":
         raise ValueError(f"{path} 不是 GLB 文件（魔数不符）")
@@ -39,7 +40,7 @@ def read_gltf_json(path):
     chunk_type = data[16:20]
     if chunk_type != b"JSON":
         raise ValueError(f"{path} 首块不是 JSON 段")
-    return json.loads(data[20:20 + chunk_length].decode("utf-8"))
+    return json.loads(data[20 : 20 + chunk_length].decode("utf-8"))
 
 
 def trs_matrix(node):
@@ -63,15 +64,11 @@ def trs_matrix(node):
 
 def mat_mul(a, b):
     """列主序 4x4 乘法：返回 a·b（先施 b 再施 a，父链在外层）。"""
-    return [
-        [sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)]
-        for i in range(4)
-    ]
+    return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
 
 
 def transform_point(m, p):
-    return tuple(m[i][0] * p[0] + m[i][1] * p[1] + m[i][2] * p[2] + m[i][3]
-                 for i in range(3))
+    return tuple(m[i][0] * p[0] + m[i][1] * p[1] + m[i][2] * p[2] + m[i][3] for i in range(3))
 
 
 def scene_bounds(doc):
@@ -122,8 +119,10 @@ def check_item_axis(gmin, gmax):
     dims = [gmax[i] - gmin[i] for i in range(3)]
     longest = dims.index(max(dims))
     passed = longest == 1
-    detail = (f"三边实测 x={dims[0]:.4f} y={dims[1]:.4f} z={dims[2]:.4f}，"
-              f"立轴={AXIS_NAMES[longest].upper()}（Y-up 约定下应为 Y）")
+    detail = (
+        f"三边实测 x={dims[0]:.4f} y={dims[1]:.4f} z={dims[2]:.4f}，"
+        f"立轴={AXIS_NAMES[longest].upper()}（Y-up 约定下应为 Y）"
+    )
     if not passed:
         detail += "——立轴倒在水平方向，加载后即躺倒 90 度"
     return passed, detail
@@ -133,8 +132,7 @@ def check_item_unit(gmin, gmax, nodes, expect_height):
     """单位项：实测总高与建模基准吻合，并报节点缩放系数佐证。"""
     dims = [gmax[i] - gmin[i] for i in range(3)]
     passed = abs(dims[1] - expect_height) <= expect_height * SCALE_TOLERANCE
-    scales = sorted({round(max(n.get("scale", (1.0, 1.0, 1.0))), 4)
-                     for n in nodes if "scale" in n})
+    scales = sorted({round(max(n.get("scale", (1.0, 1.0, 1.0))), 4) for n in nodes if "scale" in n})
     detail = f"沿 Y 量得 {dims[1]:.4f}（预期 {expect_height}）"
     if scales:
         detail += f"；节点缩放系数 {scales}"
@@ -153,18 +151,17 @@ def check_item_pivot(gmin, gmax, root_nodes, nodes):
     cz = (gmin[2] + gmax[2]) / 2
     offset = math.sqrt((cx - tx) ** 2 + (gmin[1] - ty) ** 2 + (cz - tz) ** 2)
     passed = offset <= PIVOT_TOLERANCE
-    detail = (f"根节点原点与包围盒底面中心相距 {offset:.4f}"
-              f"（Pivot 应落在落地点，加载后原地贴地）")
+    detail = f"根节点原点与包围盒底面中心相距 {offset:.4f}（Pivot 应落在落地点，加载后原地贴地）"
     return passed, detail
 
 
 def main():
     parser = argparse.ArgumentParser(description="glb 资产三对账核对")
     parser.add_argument("glb", help="待核对的 .glb 文件路径")
-    parser.add_argument("--expect-height", type=float, default=2.45,
-                        help="建模基准总高（米），默认 2.45")
-    parser.add_argument("--check", action="store_true",
-                        help="严格模式：任一项对不上退出码 1")
+    parser.add_argument(
+        "--expect-height", type=float, default=2.45, help="建模基准总高（米），默认 2.45"
+    )
+    parser.add_argument("--check", action="store_true", help="严格模式：任一项对不上退出码 1")
     args = parser.parse_args()
 
     doc = read_gltf_json(args.glb)

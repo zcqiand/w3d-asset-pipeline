@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """版本回归校验模块：资产变更前后指纹核对 + 版本号登记。
 
 判定口径回指第 11 章表 11-1（资产合格唯一权威）：本模块零复述判据数值，
@@ -9,6 +8,7 @@
 登记文件结构（追加制，每轮一条记录）：
   {"records": [{"version", "date", "assets": {路径: 指纹}, "gate": {...}}]}
 """
+
 import hashlib
 import json
 import time
@@ -29,12 +29,12 @@ def verify_against(prev_assets, new_assets):
 
     prev_assets / new_assets 均为 {路径: 指纹} 映射。
     """
-    changed = sorted(p for p in new_assets
-                     if p in prev_assets and new_assets[p] != prev_assets[p])
+    changed = sorted(p for p in new_assets if p in prev_assets and new_assets[p] != prev_assets[p])
     added = sorted(p for p in new_assets if p not in prev_assets)
     removed = sorted(p for p in prev_assets if p not in new_assets)
-    unchanged = sorted(p for p in new_assets
-                       if p in prev_assets and new_assets[p] == prev_assets[p])
+    unchanged = sorted(
+        p for p in new_assets if p in prev_assets and new_assets[p] == prev_assets[p]
+    )
     return {
         "changed": changed,
         "added": added,
@@ -67,6 +67,5 @@ def register_version(registry_path, version, assets, gate=None):
     registry["records"].append(record)
     path = Path(registry_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(registry, ensure_ascii=False, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(registry, ensure_ascii=False, indent=2), encoding="utf-8")
     return record

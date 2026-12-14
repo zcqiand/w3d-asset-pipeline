@@ -1,9 +1,9 @@
-# -*- coding: utf-8 -*-
 """统一报告结构：文件/项/判定/读数/建议 五字段起步，json + markdown 双件输出。
 
 本模块的报告 schema 是流水线对下游消费方的对接契约，定稿后消费方
 不得另立格式；扩展只允许追加字段，不允许改既有字段语义。
 """
+
 import json
 from pathlib import Path
 
@@ -37,12 +37,14 @@ def build_report(entries):
     files = []
     for entry in entries:
         counts[entry["verdict"]] += 1
-        files.append({
-            "file": entry["file"],
-            "verdict": entry["verdict"],
-            "verdict_label": VERDICT_LABEL[entry["verdict"]],
-            "items": [item_entry(it) for it in entry["items"]],
-        })
+        files.append(
+            {
+                "file": entry["file"],
+                "verdict": entry["verdict"],
+                "verdict_label": VERDICT_LABEL[entry["verdict"]],
+                "items": [item_entry(it) for it in entry["items"]],
+            }
+        )
     if counts["FAIL"]:
         exit_code = 2
     elif counts["WARN"]:
@@ -54,8 +56,10 @@ def build_report(entries):
         "schema": SCHEMA,
         "files": files,
         "summary": {
-            "total": len(entries), "pass": counts["PASS"],
-            "warn": counts["WARN"], "fail": counts["FAIL"],
+            "total": len(entries),
+            "pass": counts["PASS"],
+            "warn": counts["WARN"],
+            "fail": counts["FAIL"],
             "exit_code": exit_code,
         },
     }
@@ -68,7 +72,8 @@ def render_markdown(report):
     lines.append(
         f"共 {summary['total']} 件：合格 {summary['pass']}，"
         f"警告级 {summary['warn']}，阻断级 {summary['fail']}；"
-        f"退出码 {summary['exit_code']}。")
+        f"退出码 {summary['exit_code']}。"
+    )
     lines.append("")
     lines.append("| 文件 | 判定 |")
     lines.append("| --- | --- |")
@@ -85,8 +90,7 @@ def render_markdown(report):
         for it in f["items"]:
             reading = it["reading"].replace("|", "\\|")
             suggest = it["suggest"].replace("|", "\\|") or "—"
-            lines.append(
-                f"| {it['item']} | {it['verdict']} | {reading} | {suggest} |")
+            lines.append(f"| {it['item']} | {it['verdict']} | {reading} | {suggest} |")
         lines.append("")
     return "\n".join(lines)
 
@@ -96,7 +100,6 @@ def write_report(report, out_base):
     base = Path(out_base)
     json_path = base.with_suffix(".json")
     md_path = base.with_suffix(".md")
-    json_path.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     md_path.write_text(render_markdown(report), encoding="utf-8")
     return json_path, md_path
