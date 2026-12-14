@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "suite_version": "0.6.0",
+  "project": "w3d-asset-pipeline",
+  "stack": "python-scripts",
+  "gates": {
+    "L1": {
+      "name": "格式",
+      "cmd": [
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "fix": "运行 `ruff format .` 后重试。"
+    },
+    "L2": {
+      "name": "静态检查",
+      "cmd": [
+        "ruff",
+        "check",
+        "."
+      ],
+      "fix": "逐条修复 ruff。noqa 必须附同行理由；导入顺序有依赖处用延迟导入形态，勿用 noqa 硬压块级 I001。"
+    },
+    "L4": {
+      "name": "测试（双 selftest：quality-gate + build-pipeline，退出码制式）",
+      "cmd": [
+        "python",
+        "run_selftests.py"
+      ],
+      "fix": "先让 selftest 变绿再谈重构。动判定面（asset-check/quality-gate 阈值与规则）后双 selftest 必须覆盖新分支。"
+    }
+  },
+  "trace_cmd": [],
+  "trace_env": {},
+  "source_dirs": [
+    "."
+  ],
+  "test_dirs": []
+}
