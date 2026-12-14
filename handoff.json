@@ -1,0 +1,699 @@
+{
+  "_schema": "code-suite-handoff v1",
+  "_note": "fn→文件映射由人工实读代码产出并经脚本机械校验（fn_id 在功能树内、文件在该 tag 的 git 树内）。测试门=五件套本地门禁全绿：quality-gate selftest 34/34、build-pipeline selftest 33/33（含 baseline 压缩链路）、asset-check/check_alignment 样本冒烟（2026-12-10）。",
+  "project": "w3d-asset-pipeline",
+  "tag": "v0.1.0-20261210",
+  "stack": "python+node CLI 工具集（无 Key 无网）",
+  "gate_proof": {
+    "tag": "v0.1.0-20261210",
+    "checked_at": "2026-12-09T16:34:25+00:00",
+    "verified": true,
+    "all_green": true,
+    "method": "五件套本地门禁全绿：quality-gate selftest 34/34、build-pipeline selftest 33/33（含 baseline 压缩链路）、asset-check/check_alignment 样本冒烟（2026-12-10）",
+    "gate_command": "D:\\qiand-life\\1-projects\\xr-code-suite\\scripts\\export_handoff_family.py"
+  },
+  "function_tree": [
+    {
+      "fn_id": "M00",
+      "name": "对齐检查（ch08）",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01",
+      "name": "压缩流水线（ch09）",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02",
+      "name": "资产质检红线（ch11）",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03",
+      "name": "质检门禁流水线（ch27）",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04",
+      "name": "构建流水线（ch29）",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F01",
+      "name": "GLB 解析与场景包围盒",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02",
+      "name": "三项对齐核对",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F03",
+      "name": "严格模式与流水线接入",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F01.I01",
+      "name": "GLB 容器解析",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F01.I02",
+      "name": "场景包围盒合成",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02.I01",
+      "name": "轴向核对",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02.I02",
+      "name": "单位核对",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F02.I03",
+      "name": "Pivot 核对",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M00.F03.I01",
+      "name": "严格模式开关",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F01",
+      "name": "确定性基准件生成",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F02",
+      "name": "五方案压缩产物",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F03",
+      "name": "压缩量化统计",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F01.I01",
+      "name": "程序化地形几何",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F01.I02",
+      "name": "程序化贴图与 PNG 编码",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F02.I01",
+      "name": "脚本 API 路",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F02.I02",
+      "name": "CLI 路",
+      "type": "组件",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F03.I01",
+      "name": "五态对比表",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F01",
+      "name": "GLB 与贴图解析",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F02",
+      "name": "几何与材质红线",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F03",
+      "name": "命名与贴图红线",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F04",
+      "name": "批量检查与报告",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F01.I01",
+      "name": "GLB 容器解析",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F01.I02",
+      "name": "贴图尺寸读取",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F02.I01",
+      "name": "面数核验",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F02.I02",
+      "name": "材质完整性核验",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F03.I01",
+      "name": "命名核验",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F03.I02",
+      "name": "贴图尺寸核验",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F04.I01",
+      "name": "批量执行",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F04.I02",
+      "name": "结构化报告",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F04.I03",
+      "name": "阈值配置",
+      "type": "服务层",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F01",
+      "name": "配置驱动规则引擎",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F02",
+      "name": "AI 辅助检测引擎",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F03",
+      "name": "双引擎流水线与统一报告",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F04",
+      "name": "引擎自测",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F01.I01",
+      "name": "配置加载与阈值解析",
+      "type": "服务层",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F01.I02",
+      "name": "检查执行与整改建议",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F02.I01",
+      "name": "几何拓扑检测",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F02.I02",
+      "name": "面数超标预警带",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F02.I03",
+      "name": "贴图引用悬挂检测",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F03.I01",
+      "name": "流水线编排",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F03.I02",
+      "name": "报告双件输出",
+      "type": "服务层",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F04.I01",
+      "name": "正反例与集成自测",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01",
+      "name": "四段编排主链",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F02",
+      "name": "版本回归校验",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F03",
+      "name": "回退开关双轨校验",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F04",
+      "name": "流水线自测",
+      "type": "功能",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I01",
+      "name": "提交收集",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I02",
+      "name": "质检段接线",
+      "type": "组件",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I03",
+      "name": "压缩段接线",
+      "type": "组件",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I04",
+      "name": "校验集成段",
+      "type": "服务层",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F02.I01",
+      "name": "指纹与变更分拣",
+      "type": "服务层",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F02.I02",
+      "name": "版本登记",
+      "type": "服务层",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F03.I01",
+      "name": "词面同形核验",
+      "type": "引擎",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F04.I01",
+      "name": "分段与拦截路径自测",
+      "type": "接口",
+      "status": "已上线"
+    }
+  ],
+  "trace": [],
+  "source_index": [
+    {
+      "fn_id": "M00.F01",
+      "source_paths": [
+        "check_alignment.py"
+      ]
+    },
+    {
+      "fn_id": "M00.F01.I01",
+      "source_paths": [
+        "check_alignment.py"
+      ]
+    },
+    {
+      "fn_id": "M00.F01.I02",
+      "source_paths": [
+        "check_alignment.py"
+      ]
+    },
+    {
+      "fn_id": "M00.F02",
+      "source_paths": [
+        "check_alignment.py"
+      ]
+    },
+    {
+      "fn_id": "M00.F02.I01",
+      "source_paths": [
+        "check_alignment.py"
+      ]
+    },
+    {
+      "fn_id": "M00.F02.I02",
+      "source_paths": [
+        "check_alignment.py"
+      ]
+    },
+    {
+      "fn_id": "M00.F02.I03",
+      "source_paths": [
+        "check_alignment.py"
+      ]
+    },
+    {
+      "fn_id": "M00.F03",
+      "source_paths": [
+        "check_alignment.py"
+      ]
+    },
+    {
+      "fn_id": "M00.F03.I01",
+      "source_paths": [
+        "check_alignment.py"
+      ]
+    },
+    {
+      "fn_id": "M01.F01",
+      "source_paths": [
+        "compress-pipeline/make-baseline.mjs"
+      ]
+    },
+    {
+      "fn_id": "M01.F01.I01",
+      "source_paths": [
+        "compress-pipeline/make-baseline.mjs"
+      ]
+    },
+    {
+      "fn_id": "M01.F01.I02",
+      "source_paths": [
+        "compress-pipeline/make-baseline.mjs"
+      ]
+    },
+    {
+      "fn_id": "M01.F02",
+      "source_paths": [
+        "compress-pipeline/compress.mjs"
+      ]
+    },
+    {
+      "fn_id": "M01.F02.I01",
+      "source_paths": [
+        "compress-pipeline/compress.mjs"
+      ]
+    },
+    {
+      "fn_id": "M01.F02.I02",
+      "source_paths": [
+        "compress-pipeline/compress.mjs"
+      ]
+    },
+    {
+      "fn_id": "M01.F03",
+      "source_paths": [
+        "compress-pipeline/stats.mjs"
+      ]
+    },
+    {
+      "fn_id": "M01.F03.I01",
+      "source_paths": [
+        "compress-pipeline/stats.mjs"
+      ]
+    },
+    {
+      "fn_id": "M02.F01",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F01.I01",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F01.I02",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F02",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F02.I01",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F02.I02",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F03",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F03.I01",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F03.I02",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F04",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F04.I01",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F04.I02",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M02.F04.I03",
+      "source_paths": [
+        "asset-check/asset_check.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F01",
+      "source_paths": [
+        "quality-gate/qg/rules.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I01",
+      "source_paths": [
+        "quality-gate/qg/rules.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I02",
+      "source_paths": [
+        "quality-gate/qg/rules.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F02",
+      "source_paths": [
+        "quality-gate/qg/ai_assist.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F02.I01",
+      "source_paths": [
+        "quality-gate/qg/ai_assist.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F02.I02",
+      "source_paths": [
+        "quality-gate/qg/ai_assist.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F02.I03",
+      "source_paths": [
+        "quality-gate/qg/ai_assist.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F03",
+      "source_paths": [
+        "quality-gate/qg/pipeline.py",
+        "quality-gate/qg/report.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F03.I01",
+      "source_paths": [
+        "quality-gate/qg/pipeline.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F03.I02",
+      "source_paths": [
+        "quality-gate/qg/report.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F04",
+      "source_paths": [
+        "quality-gate/selftest.py"
+      ]
+    },
+    {
+      "fn_id": "M03.F04.I01",
+      "source_paths": [
+        "quality-gate/selftest.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F01",
+      "source_paths": [
+        "build-pipeline/build_pipeline.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I01",
+      "source_paths": [
+        "build-pipeline/build_pipeline.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I02",
+      "source_paths": [
+        "build-pipeline/build_pipeline.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I03",
+      "source_paths": [
+        "build-pipeline/build_pipeline.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I04",
+      "source_paths": [
+        "build-pipeline/build_pipeline.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F02",
+      "source_paths": [
+        "build-pipeline/version_registry.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F02.I01",
+      "source_paths": [
+        "build-pipeline/version_registry.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F02.I02",
+      "source_paths": [
+        "build-pipeline/version_registry.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F03",
+      "source_paths": [
+        "build-pipeline/fallback_gate.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F03.I01",
+      "source_paths": [
+        "build-pipeline/fallback_gate.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F04",
+      "source_paths": [
+        "build-pipeline/test/selftest.py"
+      ]
+    },
+    {
+      "fn_id": "M04.F04.I01",
+      "source_paths": [
+        "build-pipeline/test/selftest.py"
+      ]
+    }
+  ]
+}
